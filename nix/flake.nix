@@ -72,12 +72,15 @@
           specialArgs = {
             inherit secretsFile username;
             hostName = "uw-laptop";
+            pkgsUnstable = pkgs-unstable;
           };
           modules = [
             ./system/machines/uw-laptop/hardware-configuration.nix
             ./system/machines/uw-laptop/default.nix
             ./system/modules/common.nix
             ./system/modules/hyprland.nix
+            ./system/modules/openlogi.nix
+            (nixpkgs-unstable + "/nixos/modules/programs/openlogi.nix")
             nixos-hardware.nixosModules.lenovo-thinkpad-l14-intel
           ];
         };
@@ -87,6 +90,7 @@
           specialArgs = {
             inherit username;
             hostName = "home-desktop";
+            pkgsUnstable = pkgs-unstable;
           };
           modules = [
             ./system/machines/home-desktop/hardware-configuration.nix
@@ -94,6 +98,9 @@
             ./system/modules/common.nix
             ./system/modules/gaming.nix
             ./system/modules/hyprland.nix
+            ./system/modules/logiops.nix
+            ./system/modules/openlogi.nix
+            (nixpkgs-unstable + "/nixos/modules/programs/openlogi.nix")
           ];
         };
       };
