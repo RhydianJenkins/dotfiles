@@ -20,6 +20,11 @@
 
     apix.url = "github:rhydianjenkins/apix";
 
+    hyprmod = {
+      url = "github:BlueManCZ/hyprmod";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     secrets-file = {
       url = "path:/home/rhydian/.secrets.nix";
       flake = false;
@@ -30,6 +35,7 @@
     {
       apix,
       home-manager,
+      hyprmod,
       nix-index-database,
       nixos-hardware,
       nixpkgs,
@@ -57,6 +63,7 @@
               pkgs-unstable
               ;
           })
+          hyprmod.overlays.default
         ];
       };
 
