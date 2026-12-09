@@ -58,6 +58,26 @@
         "type": "github"
       }
     },
+    "hyprmod": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796403356,
+        "narHash": "sha256-iSMUmuEobtT7V5rARofkDRk9RVyS4Gch4tKGy+TSba0=",
+        "owner": "BlueManCZ",
+        "repo": "hyprmod",
+        "rev": "4a7ce3cf920b277c7a48ba4891ade75785534eed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BlueManCZ",
+        "repo": "hyprmod",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -161,6 +181,7 @@
       "inputs": {
         "apix": "apix",
         "home-manager": "home-manager",
+        "hyprmod": "hyprmod",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
