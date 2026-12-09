@@ -18,6 +18,13 @@
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
 
+    # needed for hyprland screenshots
+    path = [
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wl-clipboard
+    ];
+
     # nixpkgs' module only installs the package and udev rules, no
     # launchAtLogin option, so we start the agent ourselves below.
     serviceConfig = {
