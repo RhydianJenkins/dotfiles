@@ -1,4 +1,16 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
+
+let
+  inherit (lib.generators) mkLuaInline;
+
+  # Builds a raw Lua expression that concatenates the "mod" local variable
+  # (defined below via `_var`) with a literal suffix, e.g. modKey " + SHIFT + Q"
+  # becomes the Lua expression `mod .. " + SHIFT + Q"`.
+  modKey = suffix: mkLuaInline ''mod .. "${suffix}"'';
+
+  # A bind entry: `_args` are rendered as separate arguments to `hl.bind(...)`.
+  bind = args: { _args = args; };
+in
 
 {
   imports = [
@@ -21,112 +33,128 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "lua";
     package = pkgs.hyprland;
-    configType = "hyprlang";
     xwayland.enable = true;
 
     settings = {
-      monitor = [ ",preferred,auto,auto" ];
+      mod = {
+        _var = "ALT";
+      };
 
-      "$mod" = "ALT";
-
-      exec-once = [
-        "systemctl --user start waybar"
+      monitor = [
+        { output = ""; mode = "preferred"; position = "auto"; scale = "auto"; }
       ];
 
-      input = {
-        kb_layout = "gb";
-        kb_options = "caps:escape";
-        repeat_delay = 200;
-        repeat_rate = 40;
-        touchpad = {
-          natural_scroll = true;
-          tap-to-click = false;
-          clickfinger_behavior = true;
+      config = {
+        general = {
+          gaps_in = 1;
+          gaps_out = 2;
+          border_size = 2;
+          col = {
+            active_border = {
+              colors = [ "rgba(33ccffee)" "rgba(00ff99ee)" ];
+              angle = 45;
+            };
+            inactive_border = "rgba(595959aa)";
+          };
         };
-        sensitivity = -0.5; # mouse sensitivity; range is -1.0 to 1.0
-      };
 
-      general = {
-        gaps_in = 1;
-        gaps_out = 2;
-        border_size = 2;
-        "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
-        "col.inactive_border" = "rgba(595959aa)";
-      };
+        decoration = {
+          rounding = 5;
+          blur = {
+            enabled = true;
+            size = 3;
+            passes = 1;
+          };
+        };
 
-      decoration = {
-        rounding = 5;
-        blur = {
-          enabled = true;
-          size = 3;
-          passes = 1;
+        animations = {
+          enabled = false;
+        };
+
+        input = {
+          kb_layout = "gb";
+          kb_options = "caps:escape";
+          repeat_delay = 200;
+          repeat_rate = 40;
+          sensitivity = -0.5; # mouse sensitivity; range is -1.0 to 1.0
+          touchpad = {
+            natural_scroll = true;
+            tap_to_click = false;
+            clickfinger_behavior = true;
+          };
         };
       };
 
-      animations = {
-        enabled = false;
+      on = {
+        _args = [
+          "hyprland.start"
+          (mkLuaInline ''
+            function()
+              hl.exec_cmd("systemctl --user start waybar")
+            end
+          '')
+        ];
       };
 
       bind = [
-        "$mod, Return, exec, wezterm"
-        "$mod, space, exec, pkill wofi || wofi --show drun"
-        "SUPER, V, exec, pkill wofi || cliphist list | wofi -S dmenu --pre-display-cmd \"echo '%s' | cut -f 2\" --prompt \"Clipboard History\" | cliphist decode | wl-copy"
-        "$mod SHIFT, Q, killactive"
-        "$mod SHIFT, Space, togglefloating"
-        "$mod SHIFT, S, exec, grim -g \"$(slurp)\" - | wl-copy"
-        "$mod, P, exec, pkill wofi || wofi-pass -sic"
-        "$mod, BACKSPACE, exec, ~/.local/bin/wofi-power"
+        (bind [ (modKey " + Return") (mkLuaInline ''hl.dsp.exec_cmd("wezterm")'') ])
+        (bind [ (modKey " + space") (mkLuaInline ''hl.dsp.exec_cmd("pkill wofi || wofi --show drun")'') ])
+        (bind [ "SUPER + V" (mkLuaInline ''hl.dsp.exec_cmd([[pkill wofi || cliphist list | wofi -S dmenu --pre-display-cmd "echo '%s' | cut -f 2" --prompt "Clipboard History" | cliphist decode | wl-copy]])'') ])
+        (bind [ (modKey " + SHIFT + Q") (mkLuaInline ''hl.dsp.window.close()'') ])
+        (bind [ (modKey " + SHIFT + Space") (mkLuaInline ''hl.dsp.window.float()'') ])
+        (bind [ (modKey " + SHIFT + S") (mkLuaInline ''hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]])'') ])
+        (bind [ (modKey " + P") (mkLuaInline ''hl.dsp.exec_cmd("pkill wofi || wofi-pass -sic")'') ])
+        (bind [ (modKey " + BACKSPACE") (mkLuaInline ''hl.dsp.exec_cmd("~/.local/bin/wofi-power")'') ])
 
         # Move focus with hjkl
-        "$mod, h, movefocus, l"
-        "$mod, j, movefocus, d"
-        "$mod, k, movefocus, u"
-        "$mod, l, movefocus, r"
-        "$mod SHIFT, h, movewindow, l"
-        "$mod SHIFT, j, movewindow, d"
-        "$mod SHIFT, k, movewindow, u"
-        "$mod SHIFT, l, movewindow, r"
+        (bind [ (modKey " + h") (mkLuaInline ''hl.dsp.focus({ direction = "l" })'') ])
+        (bind [ (modKey " + j") (mkLuaInline ''hl.dsp.focus({ direction = "d" })'') ])
+        (bind [ (modKey " + k") (mkLuaInline ''hl.dsp.focus({ direction = "u" })'') ])
+        (bind [ (modKey " + l") (mkLuaInline ''hl.dsp.focus({ direction = "r" })'') ])
+        (bind [ (modKey " + SHIFT + h") (mkLuaInline ''hl.dsp.window.move({ direction = "l" })'') ])
+        (bind [ (modKey " + SHIFT + j") (mkLuaInline ''hl.dsp.window.move({ direction = "d" })'') ])
+        (bind [ (modKey " + SHIFT + k") (mkLuaInline ''hl.dsp.window.move({ direction = "u" })'') ])
+        (bind [ (modKey " + SHIFT + l") (mkLuaInline ''hl.dsp.window.move({ direction = "r" })'') ])
 
         # Switch workspaces (0-9)
-        "$mod, 1, workspace, 1"
-        "$mod, 2, workspace, 2"
-        "$mod, 3, workspace, 3"
-        "$mod, 4, workspace, 4"
-        "$mod, 5, workspace, 5"
-        "$mod, 6, workspace, 6"
-        "$mod, 7, workspace, 7"
-        "$mod, 8, workspace, 8"
-        "$mod, 9, workspace, 9"
-        "$mod, 0, workspace, 10"
+        (bind [ (modKey " + 1") (mkLuaInline ''hl.dsp.focus({ workspace = 1 })'') ])
+        (bind [ (modKey " + 2") (mkLuaInline ''hl.dsp.focus({ workspace = 2 })'') ])
+        (bind [ (modKey " + 3") (mkLuaInline ''hl.dsp.focus({ workspace = 3 })'') ])
+        (bind [ (modKey " + 4") (mkLuaInline ''hl.dsp.focus({ workspace = 4 })'') ])
+        (bind [ (modKey " + 5") (mkLuaInline ''hl.dsp.focus({ workspace = 5 })'') ])
+        (bind [ (modKey " + 6") (mkLuaInline ''hl.dsp.focus({ workspace = 6 })'') ])
+        (bind [ (modKey " + 7") (mkLuaInline ''hl.dsp.focus({ workspace = 7 })'') ])
+        (bind [ (modKey " + 8") (mkLuaInline ''hl.dsp.focus({ workspace = 8 })'') ])
+        (bind [ (modKey " + 9") (mkLuaInline ''hl.dsp.focus({ workspace = 9 })'') ])
+        (bind [ (modKey " + 0") (mkLuaInline ''hl.dsp.focus({ workspace = 10 })'') ])
 
         # Move active window to workspace (0-9)
-        "$mod SHIFT, 1, movetoworkspace, 1"
-        "$mod SHIFT, 2, movetoworkspace, 2"
-        "$mod SHIFT, 3, movetoworkspace, 3"
-        "$mod SHIFT, 4, movetoworkspace, 4"
-        "$mod SHIFT, 5, movetoworkspace, 5"
-        "$mod SHIFT, 6, movetoworkspace, 6"
-        "$mod SHIFT, 7, movetoworkspace, 7"
-        "$mod SHIFT, 8, movetoworkspace, 8"
-        "$mod SHIFT, 9, movetoworkspace, 9"
-        "$mod SHIFT, 0, movetoworkspace, 10"
+        (bind [ (modKey " + SHIFT + 1") (mkLuaInline ''hl.dsp.window.move({ workspace = 1 })'') ])
+        (bind [ (modKey " + SHIFT + 2") (mkLuaInline ''hl.dsp.window.move({ workspace = 2 })'') ])
+        (bind [ (modKey " + SHIFT + 3") (mkLuaInline ''hl.dsp.window.move({ workspace = 3 })'') ])
+        (bind [ (modKey " + SHIFT + 4") (mkLuaInline ''hl.dsp.window.move({ workspace = 4 })'') ])
+        (bind [ (modKey " + SHIFT + 5") (mkLuaInline ''hl.dsp.window.move({ workspace = 5 })'') ])
+        (bind [ (modKey " + SHIFT + 6") (mkLuaInline ''hl.dsp.window.move({ workspace = 6 })'') ])
+        (bind [ (modKey " + SHIFT + 7") (mkLuaInline ''hl.dsp.window.move({ workspace = 7 })'') ])
+        (bind [ (modKey " + SHIFT + 8") (mkLuaInline ''hl.dsp.window.move({ workspace = 8 })'') ])
+        (bind [ (modKey " + SHIFT + 9") (mkLuaInline ''hl.dsp.window.move({ workspace = 9 })'') ])
+        (bind [ (modKey " + SHIFT + 0") (mkLuaInline ''hl.dsp.window.move({ workspace = 10 })'') ])
 
         # Volume control
-        ",XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-        ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ",XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-      ];
+        (bind [ "XF86AudioRaiseVolume" (mkLuaInline ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")'') ])
+        (bind [ "XF86AudioLowerVolume" (mkLuaInline ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")'') ])
+        (bind [ "XF86AudioMute" (mkLuaInline ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")'') ])
+        (bind [ "XF86AudioMicMute" (mkLuaInline ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")'') ])
 
-      bindm = [
-        "$mod, mouse:272, movewindow"
-        "$mod, mouse:273, resizewindow"
-      ];
+        # Mouse move/resize
+        (bind [ (modKey " + mouse:272") (mkLuaInline ''hl.dsp.window.drag()'') { mouse = true; } ])
+        (bind [ (modKey " + mouse:273") (mkLuaInline ''hl.dsp.window.resize()'') { mouse = true; } ])
 
-      bindl = [
-        ",switch:off:Lid Switch, exec, hyprctl keyword monitor \"eDP-1,preferred,auto,auto\""
-        ",switch:on:Lid Switch, exec, hyprctl keyword monitor \"eDP-1,disable\""
+        # Lid switch
+        (bind [ "switch:off:Lid Switch" (mkLuaInline ''hl.dsp.exec_cmd([[hyprctl keyword monitor "eDP-1,preferred,auto,auto"]])'') { locked = true; } ])
+        (bind [ "switch:on:Lid Switch" (mkLuaInline ''hl.dsp.exec_cmd([[hyprctl keyword monitor "eDP-1,disable"]])'') { locked = true; } ])
       ];
     };
   };
