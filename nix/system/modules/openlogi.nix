@@ -1,31 +1,15 @@
-{ pkgsUnstable, ... }:
+{ pkgs, ... }:
 
 {
-  # OpenLogi (github:AprilNEA/OpenLogi) - local-first alternative to Logitech
-  # Options+. Supersedes services.logiops (logid) for the MX Master 4: it
-  # also implements an actual "Actions Ring" radial menu on Linux (including
-  # Hyprland), which logid has no equivalent for.
+  # OpenLogi (github:AprilNEA/OpenLogi) replaces Logitech Options+ for the
+  # MX Master 4. It also replaces services.logiops (logid), since it has a
+  # working "Actions Ring" radial menu on Hyprland and logid does not.
   #
-  # Installed from nixpkgs-unstable (not yet in our pinned nixos-26.05), via
-  # pkgsUnstable passed through specialArgs in flake.nix. The programs.openlogi
-  # module itself is imported straight from nixpkgs-unstable in flake.nix too,
-  # since it doesn't exist on nixos-26.05 yet.
-  #
-  # Unlike OpenLogi's own flake module, nixpkgs' copy only installs the
-  # package + udev rules - it has no `launchAtLogin` option, so we wire up
-  # the agent's user service ourselves below.
-  #
-  # Only the background agent autostarts here. The GUI (`openlogi-desktop`)
-  # is installed but not auto-launched - run it manually to configure DPI,
-  # SmartShift, button bindings, and the Actions Ring:
-  #   openlogi-desktop
-  #
-  # Device-specific settings live in ~/.config/openlogi/config.toml (written
-  # by the GUI/CLI, keyed by a device identity OpenLogi generates at runtime),
-  # not here.
+  # Per-device settings live in ~/.config/openlogi/config.toml, written by
+  # the GUI/CLI - not managed here.
   programs.openlogi = {
     enable = true;
-    package = pkgsUnstable.openlogi;
+    package = pkgs.openlogi;
   };
 
   systemd.user.services.openlogi-agent = {
@@ -34,8 +18,10 @@
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
 
+    # nixpkgs' module only installs the package and udev rules, no
+    # launchAtLogin option, so we start the agent ourselves below.
     serviceConfig = {
-      ExecStart = "${pkgsUnstable.openlogi}/bin/openlogi-agent";
+      ExecStart = "${pkgs.openlogi}/bin/openlogi-agent";
       Restart = "on-failure";
       RestartSec = 5;
     };

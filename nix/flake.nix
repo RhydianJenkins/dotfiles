@@ -2,12 +2,12 @@
   description = "Rhydian's Nix configs";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -72,7 +72,6 @@
           specialArgs = {
             inherit secretsFile username;
             hostName = "uw-laptop";
-            pkgsUnstable = pkgs-unstable;
           };
           modules = [
             ./system/machines/uw-laptop/hardware-configuration.nix
@@ -80,7 +79,6 @@
             ./system/modules/common.nix
             ./system/modules/hyprland.nix
             ./system/modules/openlogi.nix
-            (nixpkgs-unstable + "/nixos/modules/programs/openlogi.nix")
             nixos-hardware.nixosModules.lenovo-thinkpad-l14-intel
           ];
         };
@@ -90,7 +88,6 @@
           specialArgs = {
             inherit username;
             hostName = "home-desktop";
-            pkgsUnstable = pkgs-unstable;
           };
           modules = [
             ./system/machines/home-desktop/hardware-configuration.nix
@@ -100,7 +97,6 @@
             ./system/modules/hyprland.nix
             ./system/modules/logiops.nix
             ./system/modules/openlogi.nix
-            (nixpkgs-unstable + "/nixos/modules/programs/openlogi.nix")
           ];
         };
       };

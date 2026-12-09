@@ -28,7 +28,7 @@ in
     gh
     gnumake
     gnupg
-    go_1_26_4
+    go
     golangci-lint
     gopls
     gotestsum
