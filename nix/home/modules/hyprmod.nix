@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   guiConfigRepoPath = "${config.home.homeDirectory}/dotfiles/.config/hypr/hyprland-gui.lua";
@@ -6,7 +11,8 @@ in
 {
   home.packages = [ pkgs.hyprmod ];
 
-  xdg.configFile."hypr/hyprland-gui.lua".source = config.lib.file.mkOutOfStoreSymlink guiConfigRepoPath;
+  xdg.configFile."hypr/hyprland-gui.lua".source =
+    config.lib.file.mkOutOfStoreSymlink guiConfigRepoPath;
 
   dconf.settings."io/github/bluemancz/hyprmod" = {
     config-path = guiConfigRepoPath;
