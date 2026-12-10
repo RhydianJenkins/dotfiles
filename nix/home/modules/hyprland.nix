@@ -26,10 +26,7 @@
     package = pkgs.hyprland;
     xwayland.enable = true;
 
-    # All real settings live in the hand-written, git-tracked
-    # ../../../.config/hypr/hyprland-gui.lua, out-of-store symlinked by
-    # ./hyprmod.nix so HyprMod's GUI can edit it live. This just points
-    # Hyprland's generated entrypoint at it.
+    # hyprmod managed config
     extraConfig = ''
       require("hyprland-gui")
     '';
