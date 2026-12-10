@@ -24,11 +24,6 @@
       url = "github:BlueManCZ/hyprmod";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
-    secrets-file = {
-      url = "path:/home/rhydian/.secrets.nix";
-      flake = false;
-    };
   };
 
   outputs =
@@ -40,7 +35,6 @@
       nixos-hardware,
       nixpkgs,
       nixpkgs-unstable,
-      secrets-file,
       ...
     }:
     let
