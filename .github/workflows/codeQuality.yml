@@ -22,4 +22,4 @@ jobs:
       - name: Running luacheck
         uses: lunarmodules/luacheck@v0
         with:
-          args: --config nvim/.luacheckrc .
+          args: --config .config/nvim/.luacheckrc .

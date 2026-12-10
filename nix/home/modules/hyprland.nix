@@ -27,7 +27,7 @@
     xwayland.enable = true;
 
     # All real settings live in the hand-written, git-tracked
-    # ../../../hypr/.config/hypr/hyprland-gui.lua, out-of-store symlinked by
+    # ../../../.config/hypr/hyprland-gui.lua, out-of-store symlinked by
     # ./hyprmod.nix so HyprMod's GUI can edit it live. This just points
     # Hyprland's generated entrypoint at it.
     extraConfig = ''

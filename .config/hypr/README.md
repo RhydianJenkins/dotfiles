@@ -14,7 +14,7 @@
   and systemd session wiring managed by Nix, without putting the settings
   themselves in Nix.
 - `nix/home/modules/hyprmod.nix` symlinks `~/.config/hypr/hyprland-gui.lua`
-  out-of-store to `hypr/.config/hypr/hyprland-gui.lua` in this repo, and
+  out-of-store to `.config/hypr/hyprland-gui.lua` in this repo, and
   installs the `hyprmod` package.
 
 Open the HyprMod app (or run `hyprmod`) to tweak settings with live preview.

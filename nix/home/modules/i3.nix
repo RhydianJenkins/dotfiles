@@ -6,5 +6,5 @@
     xclip
   ];
 
-  home.file.".config/i3".source = ../../../i3;
+  home.file.".config/i3".source = ../../../.config/i3;
 }
