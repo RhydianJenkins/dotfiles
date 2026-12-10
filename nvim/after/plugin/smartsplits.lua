@@ -13,7 +13,7 @@ smart_splits.setup({
         move_cursor = true,
     },
     mux = {
-        backend = 'smart-splits-backend-tmux',
+        backend = "smart-splits-backend-tmux",
     },
 })
 
