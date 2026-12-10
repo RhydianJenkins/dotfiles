@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -18,8 +18,11 @@
     ".aliases".source = ../../../dotfiles/.aliases;
     ".functions".source = ../../../dotfiles/.functions;
     ".inputrc".source = ../../../dotfiles/.inputrc;
-    ".tmux.conf".source = ../../../dotfiles/.tmux.conf;
     ".tmuxifier".source = ../../../dotfiles/.tmuxifier;
+    # tmux and nano both look under $XDG_CONFIG_HOME themselves, so these
+    # live in ../../../.config alongside the other XDG app configs.
+    ".config/tmux/tmux.conf".source = ../../../.config/tmux/tmux.conf;
+    ".config/nano/nanorc".source = ../../../.config/nano/nanorc;
   };
 
   home.shell.enableZshIntegration = true;
@@ -29,7 +32,7 @@
 
   programs.wezterm = {
     enable = true;
-    extraConfig = builtins.readFile ../../../dotfiles/.wezterm.lua;
+    extraConfig = builtins.readFile ../../../.config/wezterm/wezterm.lua;
   };
 
   programs.zsh = {
@@ -37,7 +40,11 @@
     enableCompletion = true;
     syntaxHighlighting.enable = true;
 
-    initContent = builtins.readFile ../../../dotfiles/.zshrc;
+    # Relocates .zshrc (and the ZDOTDIR shim) to ~/.config/zsh, matching
+    # the repo source at ../../../.config/zsh/.zshrc.
+    dotDir = "${config.xdg.configHome}/zsh";
+
+    initContent = builtins.readFile ../../../.config/zsh/.zshrc;
 
     oh-my-zsh = {
       enable = true;
