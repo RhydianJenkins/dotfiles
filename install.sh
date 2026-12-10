@@ -9,13 +9,13 @@ if ! [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
 fi
 
 # Just link and erase all dotfiles to $HOME
-ln -sf $SCRIPT_DIR/.[a-z]* ~/
-ln -sf $SCRIPT_DIR/../scripts ~/.scripts
+ln -sf $SCRIPT_DIR/dotfiles/.[a-z]* ~/
+ln -sf $SCRIPT_DIR/scripts ~/.scripts
 
-# Link each app's config under ../.config (hypr, i3, nvim, tmux, nano,
+# Link each app's config under .config (hypr, i3, nvim, tmux, nano,
 # wezterm, zsh, ...) straight into ~/.config
 mkdir -p ~/.config
-for dir in "$SCRIPT_DIR"/../.config/*/; do
+for dir in "$SCRIPT_DIR"/.config/*/; do
     ln -sfn "$dir" ~/.config/"$(basename "$dir")"
 done
 
@@ -31,4 +31,4 @@ if ! [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
     exit 1
 fi
 
-sudo apt-get update && sudo apt-get install $(cat "./pkglist")
+sudo apt-get update && sudo apt-get install $(cat "$SCRIPT_DIR/pkglist")
