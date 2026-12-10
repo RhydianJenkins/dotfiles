@@ -8,14 +8,6 @@ in
 
   xdg.configFile."hypr/hyprland-gui.lua".source = config.lib.file.mkOutOfStoreSymlink guiConfigRepoPath;
 
-  # HyprMod's Save does an atomic write (temp file + rename) straight onto
-  # its managed path. Left at the default ~/.config/hypr/hyprland-gui.lua,
-  # that rename replaces the out-of-store symlink above with a plain file,
-  # so the repo copy never changes and `git status` stays empty. Pointing
-  # HyprMod's own "Config file path" setting at the repo file directly
-  # makes it write there instead, so Save produces an immediate Git diff.
-  # Hyprland still loads ~/.config/hypr/hyprland-gui.lua via the symlink
-  # above, which resolves to this same file.
   dconf.settings."io/github/bluemancz/hyprmod" = {
     config-path = guiConfigRepoPath;
   };
