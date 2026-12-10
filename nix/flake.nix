@@ -79,7 +79,6 @@
             ./system/machines/uw-laptop/default.nix
             ./system/modules/common.nix
             ./system/modules/hyprland.nix
-            ./system/modules/openlogi.nix
             nixos-hardware.nixosModules.lenovo-thinkpad-l14-intel
           ];
         };
@@ -97,7 +96,6 @@
             ./system/modules/gaming.nix
             ./system/modules/hyprland.nix
             ./system/modules/logiops.nix
-            ./system/modules/openlogi.nix
           ];
         };
       };
