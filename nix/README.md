@@ -31,13 +31,6 @@ You'll have to make a `~/.secrets.nix` file that contains all the values you don
 }
 ```
 
-... and update it every time it chagnes
-
-```sh
-nix flake update secrets-file
-rebuild
-```
-
 # Building
 
 ```sh
