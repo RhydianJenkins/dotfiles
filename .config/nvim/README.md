@@ -17,6 +17,6 @@ bob install v0.11.2
 
 # Installation
 
-1. Copy/symlink files from this directory into `$HOME/.config/nvim`.
+1. Copy/symlink files from this `.config/nvim` directory into `$HOME/.config/nvim`.
 2. Open `nvim` and wait for plugins to be installed
 3. Restart `nvim` and you should be ready to go.

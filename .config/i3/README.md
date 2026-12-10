@@ -4,7 +4,7 @@
 
 ## Installation
 
-Link this `i3` directory to `~/.config/i3`
+Link this `.config/i3` directory to `~/.config/i3`
 
 ```bash
 # install i3 widow manager
@@ -12,7 +12,7 @@ sudo apt update
 sudo apt install i3
 
 # link config files
-ln -s /path/to/this/i3 ~/.config/i3
+ln -s /path/to/this/.config/i3 ~/.config/i3
 ```
 
 ## Clipboard Management

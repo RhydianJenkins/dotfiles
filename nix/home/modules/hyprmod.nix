@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 let
-  guiConfigRepoPath = "${config.home.homeDirectory}/dotfiles/hypr/.config/hypr/hyprland-gui.lua";
+  guiConfigRepoPath = "${config.home.homeDirectory}/dotfiles/.config/hypr/hyprland-gui.lua";
 in
 {
   home.packages = [ pkgs.hyprmod ];
