@@ -1,4 +1,3 @@
--- Settings
 hl.config({
     animations = {
         enabled = false,
@@ -37,7 +36,6 @@ hl.config({
     },
 })
 
--- Monitors
 hl.monitor({
     output = "eDP-1",
     disabled = false,
@@ -47,7 +45,16 @@ hl.monitor({
     cm = "srgb",
 })
 
--- Keybinds
+hl.layer_rule({
+    match = { namespace = "^hypr-network-manager$" },
+    blur = true,
+})
+
+hl.layer_rule({
+    match = { namespace = "^hypr-network-manager-dismiss$" },
+    order = 1,
+})
+
 hl.unbind("ALT + Return")
 hl.bind("ALT + Return", hl.dsp.exec_cmd("wezterm"))
 hl.unbind("ALT + space")
