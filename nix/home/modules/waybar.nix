@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ lib, ... }:
 
 {
   imports = [
@@ -188,4 +188,12 @@
       }
     '';
   };
+
+  # home-manager's waybar module sets Restart = "on-failure". When the
+  # compositor session hiccups (e.g. another Wayland client misbehaving)
+  # waybar's process can be torn down in a way systemd records as a clean
+  # exit (Result=success), so "on-failure" never re-fires and waybar is
+  # left dead until something starts it again. "always" makes it come
+  # back regardless of how it went away.
+  systemd.user.services.waybar.Service.Restart = lib.mkForce "always";
 }
