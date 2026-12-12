@@ -12,8 +12,7 @@ fi
 ln -sf $SCRIPT_DIR/dotfiles/.[a-z]* ~/
 ln -sf $SCRIPT_DIR/scripts ~/.scripts
 
-# Link each app's config under .config (hypr, i3, nvim, tmux, nano,
-# wezterm, zsh, ...) straight into ~/.config
+# Link each app's config under .config straight into ~/.config
 mkdir -p ~/.config
 for dir in "$SCRIPT_DIR"/.config/*/; do
     ln -sfn "$dir" ~/.config/"$(basename "$dir")"
