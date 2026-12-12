@@ -39,6 +39,7 @@
           format-ethernet = "   {ipaddr}";
           format-disconnected = "";
           tooltip = false;
+          on-click = "hypr-network-manager";
         };
 
         "disk" = {

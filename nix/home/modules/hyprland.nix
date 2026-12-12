@@ -9,6 +9,7 @@
     ./wofi.nix
     ./waybar.nix
     ./hyprpaper.nix
+    ./hypr-network-manager.nix
   ];
 
   home.packages = with pkgs; [
