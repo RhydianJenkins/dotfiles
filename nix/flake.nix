@@ -19,18 +19,12 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
     apix.url = "github:rhydianjenkins/apix";
-
-    hyprmod = {
-      url = "github:BlueManCZ/hyprmod";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
   };
 
   outputs =
     {
       apix,
       home-manager,
-      hyprmod,
       nix-index-database,
       nixos-hardware,
       nixpkgs,
@@ -57,7 +51,6 @@
               pkgs-unstable
               ;
           })
-          hyprmod.overlays.default
         ];
       };
 
