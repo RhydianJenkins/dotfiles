@@ -46,7 +46,7 @@ in
     kubefwd
     kustomize
     lazydocker
-    libreoffice-qt6-fresh
+    libreoffice-qt
     mage
     mockgen
     nautilus
