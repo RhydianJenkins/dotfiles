@@ -20,6 +20,7 @@ alias mv='mv -i'
 alias mkdir='mkdir -p'
 alias ..='cd ..'
 alias v='nvim .'
+alias o='opencode .'
 
 # docker
 alias dockerps='docker ps --format "table {{.Names}}\t{{.Status}}"'
